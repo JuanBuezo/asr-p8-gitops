@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asr-flask-v2
+  labels:
+    app: asr-flask
+    version: v2
+spec:
+  replicas: 1          # v2 canary (recibe el 10 % por el VirtualService)
+  selector:
+    matchLabels:
+      app: asr-flask
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: asr-flask
+        version: v2
+    spec:
+      containers:
+      - name: asr-flask
+        image: europe-southwest1-docker.pkg.dev/asr-p8-jbuezo/asr-registry/asr-flask:v2@sha256:c5fef6bdb6db359e1297c1d82d78bbb2e62baa2df2ae94a66ae704b1d924caf6  # fijada por digest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: REDIS_IP_GCP
+          value: "redis"
+        resources:
+          requests:
+            cpu: "100m"       # reserva mínima de CPU por réplica
+            memory: "128Mi"
+          limits:
+            memory: "256Mi"
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 5
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10

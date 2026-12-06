@@ -1,18 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: asr-flask
+  name: asr-flask-v1
   labels:
     app: asr-flask
+    version: v1
 spec:
-  replicas: 3          # estado deseado declarado en Git (ArgoCD lo impone con selfHeal)
+  replicas: 2          # v1 estable (recibe el 90 % por el VirtualService)
   selector:
     matchLabels:
       app: asr-flask
+      version: v1
   template:
     metadata:
       labels:
         app: asr-flask
+        version: v1
     spec:
       containers:
       - name: asr-flask

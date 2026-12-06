@@ -1,5 +1,5 @@
-# ClusterIP: la app gestionada por ArgoCD no se expone a internet (el repo es público,
-# así que tampoco se publica aquí ninguna IP). Se prueba con kubectl port-forward.
+# Service común a v1 y v2 (selector solo por app, sin version). ClusterIP: a internet se sale
+# por el ingress gateway de Istio. El puerto se llama "http" para que Istio trate el tráfico como HTTP.
 apiVersion: v1
 kind: Service
 metadata:
@@ -9,6 +9,7 @@ spec:
   selector:
     app: asr-flask
   ports:
-  - port: 80
+  - name: http
+    port: 80
     targetPort: 8080
     protocol: TCP
