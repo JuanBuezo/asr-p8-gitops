@@ -5,7 +5,7 @@ metadata:
   labels:
     app: asr-flask
 spec:
-  replicas: 2          # estado deseado declarado en Git (ArgoCD lo impone con selfHeal)
+  replicas: 3          # estado deseado declarado en Git (ArgoCD lo impone con selfHeal)
   selector:
     matchLabels:
       app: asr-flask
