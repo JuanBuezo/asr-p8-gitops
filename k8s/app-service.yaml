@@ -1,0 +1,14 @@
+# ClusterIP: la app gestionada por ArgoCD no se expone a internet (el repo es público,
+# así que tampoco se publica aquí ninguna IP). Se prueba con kubectl port-forward.
+apiVersion: v1
+kind: Service
+metadata:
+  name: asr-flask
+spec:
+  type: ClusterIP
+  selector:
+    app: asr-flask
+  ports:
+  - port: 80
+    targetPort: 8080
+    protocol: TCP

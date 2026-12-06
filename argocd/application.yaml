@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: asr-flask
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/JuanBuezo/asr-p8-gitops.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gitops
+  syncPolicy:
+    automated:
+      prune: true      # borra del clúster lo que se elimine del repo
+      selfHeal: true   # deshace cambios manuales hechos en el clúster
+    syncOptions:
+    - CreateNamespace=true
